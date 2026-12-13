@@ -1,0 +1,15 @@
+*.env
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+.vercel/
+server/data/
+
+*.fig
+*.xd
+
+.DS_Store
+.prettierignore
