@@ -24,7 +24,9 @@ app.use('/api', (_req, res) => res.status(404).json({ error: 'Ruta no encontrada
 app.use((err, _req, res, _next) => {
   const status = err.status || 500;
   if (status >= 500) console.error(err);
-  res.status(status).json({ error: status >= 500 && !err.status ? 'Error interno del servidor' : err.message });
+  // En producción se oculta el detalle de los errores internos; en local se muestra para depurar.
+  const hide = status >= 500 && !err.status && process.env.NODE_ENV === 'production';
+  res.status(status).json({ error: hide ? 'Error interno del servidor' : err.message });
 });
 
 export default app;

@@ -1,5 +1,13 @@
 // Almacén en MongoDB (por ejemplo, MongoDB Atlas) usando Mongoose.
+import dns from 'node:dns';
 import mongoose from 'mongoose';
+
+// Las cadenas mongodb+srv necesitan una consulta DNS de tipo SRV que algunos
+// routers o DNS de Windows rechazan (error "querySrv ECONNREFUSED").
+// Se usan DNS públicos solo para este proceso; MONGODB_DNS=system lo desactiva.
+if (process.env.MONGODB_DNS !== 'system') {
+  dns.setServers(['8.8.8.8', '1.1.1.1', ...dns.getServers()]);
+}
 import { toSummary, toDetail } from './summary.js';
 
 const imageSchema = new mongoose.Schema(
