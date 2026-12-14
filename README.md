@@ -86,12 +86,12 @@ Sin claves, la app corre en **modo demo**: muestra fotos de prueba de picsum.pho
 ## Despliegue en Vercel (dos proyectos del mismo repo)
 
 **Backend**
-1. *New Project* → importa el repo → **Root Directory:** `server`.
+1. *New Project* → importa el repo → **Import single project** en `server` → **Application Preset:** `Other` (usa `api/index.js` y `vercel.json`).
 2. Variables de entorno: `UNSPLASH_ACCESS_KEY`, `MONGODB_URI` y `CLIENT_ORIGIN` (la URL del frontend, que agregas después).
 3. Prueba `https://tu-api.vercel.app/api/health`.
 
 **Frontend**
-1. *New Project* → mismo repo → **Root Directory:** `client` (Vite se detecta solo).
+1. *New Project* → mismo repo → **Import single project** en `client` → **Application Preset:** `Vite`.
 2. Variable: `VITE_API_URL=https://tu-api.vercel.app`.
 3. Vuelve al backend, define `CLIENT_ORIGIN` con la URL del frontend y redespliega.
 
@@ -99,7 +99,16 @@ Sin claves, la app corre en **modo demo**: muestra fotos de prueba de picsum.pho
 
 ## Lo que aprendí
 
-_Escribe aquí tus reflexiones del proyecto._
+Este fue mi primer reto full stack de devChallenges, y lo más valioso fue llevarlo de punta a punta: desde el diseño hasta tenerlo funcionando en producción.
+
+- **Separar frontend y backend.** La API key de Unsplash vive solo en el servidor; el frontend llama a mi propia API (`/api/photos/...`), así la clave nunca queda expuesta en el navegador.
+- **Estado global con Zustand.** Fue mucho más simple de lo que esperaba: un solo store para las colecciones, que se comparte entre la página de detalle, el modal y la vista de colecciones.
+- **Las reglas de una API externa también son parte del trabajo.** Unsplash no permite usar su nombre en la app, exige registrar cada descarga y dar crédito al fotógrafo ("Photo by … on Unsplash"). Además, el plan de prueba tiene un límite de 50 peticiones por hora.
+- **MongoDB Atlas.** Aprendí que el plan gratuito permite un solo clúster por proyecto, que un clúster puede tener varias bases de datos y que hay que configurar usuarios con permisos mínimos y la lista de IPs permitidas.
+- **Depurar problemas reales.** Me encontré con el puerto 4000 ocupado por un proceso anterior (`EADDRINUSE`) y con un error de conexión a MongoDB por cómo se resuelven las direcciones `mongodb+srv` en Windows. Lo resolví indicando servidores DNS públicos solo para la app.
+- **Desplegar en Vercel.** Desplegué el frontend y el backend como dos proyectos del mismo repositorio, con variables de entorno distintas, y limité el CORS para que la API solo acepte peticiones desde mi frontend.
+
+**Lo que mejoraría:** agregar pruebas automáticas a la API, paginación en las colecciones con muchas fotos y un indicador de carga más detallado en la grilla de resultados.
 
 ## Autora
 
